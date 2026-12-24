@@ -1,0 +1,12 @@
+
+{
+  "name": "RNB VIDEO AI",
+  "short_name": "RNB AI",
+  "description": "AI Video Generator",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080d1c",
+  "theme_color": "#111a32",
+  "orientation": "portrait",
+  "icons": []
+}
