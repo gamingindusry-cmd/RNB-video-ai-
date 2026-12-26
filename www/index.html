@@ -1,12 +1,90 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RNB VIDEO AI</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1c">
+<title>RNB VIDEO AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d1c;color:white;font-family:Arial,sans-serif;padding:20px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:25px}
+.logo{background:#1769ff;padding:12px;border-radius:14px;font-weight:bold}
+h1{font-size:21px;margin:0}
+.sub{color:#9eacc8;font-size:12px;margin-top:5px}
+h2{font-size:23px}
+.tabs{display:flex;gap:10px;margin:20px 0}
+button{border:0;border-radius:12px;padding:13px;background:#172440;color:white;font-weight:bold;cursor:pointer}
+.tabs button.active,.generate{background:#1769ff;color:white}
+.panel{background:#111d35;border:1px solid #263653;border-radius:18px;padding:17px;margin-bottom:17px}
+label{display:block;color:#b9c8e5;margin:15px 0 8px}
+textarea,select,input{width:100%;padding:14px;border-radius:10px;background:#091326;color:white;border:1px solid #344768;font-size:15px}
+textarea{height:110px;resize:vertical}
+.upload{border:2px dashed #42639b;padding:25px;text-align:center;border-radius:13px;color:#a9c6f5}
+.generate{width:100%;font-size:16px;margin-top:18px;padding:16px}
+.small{font-size:12px;color:#9eacc8;line-height:1.6}
+.hidden{display:none}
+</style>
 </head>
 <body>
-  <h1>RNB VIDEO AI</h1>
-  <p>Welcome to RNB Video AI</p>
+<header>
+<div class="logo">RNB</div>
+<div><h1>RNB VIDEO AI</h1><div class="sub">Create videos with AI</div></div>
+</header>
+<h2>अपना वीडियो बनाओ ✨</h2>
+<p class="sub">आपका AI Video Creation Studio</p>
+<div class="tabs">
+<button id="textTab" class="active" onclick="showMode('text')">Text to Video</button>
+<button id="imageTab" onclick="showMode('image')">Image to Video</button>
+</div>
+<div class="panel">
+<div id="textMode">
+<label>वीडियो का आइडिया लिखें</label>
+<textarea id="prompt" placeholder="जैसे: पहाड़ों में सूर्योदय का सुंदर दृश्य..."></textarea>
+</div>
+<div id="imageMode" class="hidden">
+<label>अपनी फोटो चुनें</label>
+<div class="upload">
+<input type="file" id="photo" accept="image/*">
+<p class="small">JPG या PNG फोटो चुनें</p>
+</div>
+<label>फोटो से कैसा वीडियो बनाना है?</label>
+<textarea id="imagePrompt" placeholder="वीडियो में क्या दिखना चाहिए?"></textarea>
+</div>
+<label>Video Duration</label>
+<select id="duration"><option>5 Seconds</option><option>10 Seconds</option><option>15 Seconds</option></select>
+<label>Video Format</label>
+<select id="format"><option>9:16 - Reels / Shorts</option><option>16:9 - YouTube</option><option>1:1 - Square</option></select>
+<label>Video Quality</label>
+<select id="quality"><option>Balanced</option><option>High</option></select>
+<label>Hindi Voice</label>
+<select id="voice"><option>No Voice</option><option>Male Hindi</option><option>Female Hindi</option></select>
+<button class="generate" onclick="generate()">Generate Video ✨</button>
+<p id="status" class="small">AI service connect होने के बाद वीडियो बनेगा।</p>
+</div>
+<div class="panel">
+<h3>🎬 My Videos</h3>
+<p class="small">आपके बनाए वीडियो यहाँ दिखाई देंगे।</p>
+</div>
+<p class="small">RNB VIDEO AI • Made with creativity ❤️</p>
+<script>
+let mode='text';
+function showMode(m){
+ mode=m;
+ document.getElementById('textMode').classList.toggle('hidden',m!=='text');
+ document.getElementById('imageMode').classList.toggle('hidden',m!=='image');
+ document.getElementById('textTab').classList.toggle('active',m==='text');
+ document.getElementById('imageTab').classList.toggle('active',m==='image');
+}
+function generate(){
+ let prompt=mode==='text'?document.getElementById('prompt').value.trim():document.getElementById('imagePrompt').value.trim();
+ if(mode==='image'&&!document.getElementById('photo').files.length){
+  document.getElementById('status').textContent='पहले फोटो चुनें।';return;
+ }
+ if(!prompt){document.getElementById('status').textContent='पहले वीडियो का आइडिया लिखें।';return;}
+ document.getElementById('status').textContent='आपका अनुरोध तैयार है। असली AI वीडियो बनाने के लिए सुरक्षित AI Backend/API जोड़ना बाकी है।';
+}
+</script>
 </body>
 </html>
